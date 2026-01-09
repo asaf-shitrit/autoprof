@@ -1,0 +1,75 @@
+name: 'AutoProf Go PGO'
+description: 'Automatically collect pprof data, optimize binaries with PGO, and generate visual reports.'
+author: 'Asaf Shitrit'
+branding:
+  icon: 'zap'
+  color: 'blue'
+
+inputs:
+  bench:
+    description: 'Benchmark regex to run for profiling'
+    required: false
+    default: '.'
+  pkg:
+    description: 'The target package to optimize'
+    required: false
+    default: '.'
+  pgo_path:
+    description: 'Path where the PGO profile should be saved'
+    required: false
+    default: 'default.pgo'
+  bench_count:
+    description: 'Number of benchmark iterations for comparison'
+    required: false
+    default: '10'
+  binary_name:
+    description: 'Name of the generated optimized binary'
+    required: false
+    default: 'app'
+  visualize:
+    description: 'Generate interactive SVG call graphs'
+    required: false
+    default: 'true'
+  max_regression:
+    description: 'Fail if performance regresses by more than N percent'
+    required: false
+    default: '10'
+  github_token:
+    description: 'GitHub token for PR comments'
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install System Dependencies
+      shell: bash
+      run: |
+        if [ "$RUNNER_OS" == "Linux" ]; then
+          sudo apt-get update && sudo apt-get install -y graphviz
+        elif [ "$RUNNER_OS" == "macOS" ]; then
+          brew install graphviz
+        fi
+
+    - name: Install AutoProf & Tools
+      shell: bash
+      run: |
+        go install golang.org/x/perf/cmd/benchstat@latest
+        # Build the tool from the action's directory
+        cd ${{ github.action_path }}
+        go build -o /tmp/autoprof ./cmd/autoprof
+        echo "/tmp" >> $GITHUB_PATH
+
+    - name: Run AutoProf
+      shell: bash
+      run: |
+        autoprof \
+          -bench "${{ inputs.bench }}" \
+          -pkg "${{ inputs.pkg }}" \
+          -pgo "${{ inputs.pgo_path }}" \
+          -count "${{ inputs.bench_count }}" \
+          -bin "${{ inputs.binary_name }}" \
+          -visualize="${{ inputs.visualize }}" \
+          -max-reg "${{ inputs.max_regression }}" \
+          -gh-token "${{ inputs.github_token }}" \
+          -gh-event "${GITHUB_EVENT_PATH}"

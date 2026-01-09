@@ -1,0 +1,7 @@
+benchmark_regex: BenchmarkHeavyWork
+pgo_path: default.pgo
+target_package: .
+binary_name: autoprof-demo
+bench_count: 10
+compare: true
+report_path: autoprof_report.md
