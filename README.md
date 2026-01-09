@@ -1,11 +1,11 @@
-# AutoProf 🚀
+# AutoProf
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/asafshitrit/autoprof.svg)](https://pkg.go.dev/github.com/asafshitrit/autoprof)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 AutoProf is a robust tool and CI workflow for automatically collecting `pprof` data and applying **Profile-Guided Optimization (PGO)** to Go binaries.
 
-## 🌟 Why AutoProf?
+## Why AutoProf?
 
 Go 1.21+ introduced PGO, which can improve CPU performance by 2-14%. However, managing the lifecycle of profiles (generating, validating, and comparing) is often manual and error-prone. 
 
@@ -16,13 +16,13 @@ AutoProf automates this by:
 4.  **Comparing** performance (using `benchstat`) to prove the gain.
 5.  **Reporting** results to Markdown and GitHub Step Summaries.
 
-## � Installation
+## Installation
 
 ```bash
 go install github.com/asafshitrit/autoprof/cmd/autoprof@latest
 ```
 
-## �️ Usage
+## Usage
 
 ### Quick Start
 Run AutoProf on your current package:
@@ -58,7 +58,7 @@ report_path: autoprof_report.md
 | `-dry` | Dry run mode | `false` |
 | `-v` | Verbose logging | `false` |
 
-## 🤖 GitHub Actions
+## GitHub Actions
 
 ### Option 1: Use the AutoProf Action (Recommended)
 Add this to your `.github/workflows/perf.yml`:
@@ -88,8 +88,8 @@ jobs:
 
 AutoProf automatically detects GitHub Actions and writes a performance delta report and visual call graph directly to the **Step Summary**.
 
-## 📖 Examples
+## Examples
 See the [examples/basic](examples/basic) directory for a complete demonstration app.
 
-## 🤝 Contributing
+## Contributing
 Contributions are welcome! Please see the [LICENSE](LICENSE) for details.
