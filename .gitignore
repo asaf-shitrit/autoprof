@@ -1,0 +1,18 @@
+# Binaries
+*-baseline
+*-optimized
+*.test
+/autoprof
+
+# Profiles
+*.pgo
+*.pprof
+*.svg
+
+# Reports
+autoprof_report.md
+
+# IDEs
+.idea/
+.vscode/
+*.swp
